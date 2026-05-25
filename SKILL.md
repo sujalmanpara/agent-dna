@@ -109,10 +109,16 @@ Do:
    - Single agent vs pipeline vs parallel vs swarm?
    - What model tier? (cheap for simple, expensive for hard)
    - What safety level based on stakes?
-2. Design tool schemas (Factor 1 & 4) — define every tool as a structured JSON schema
-3. Plan context strategy (Factor 3) — what goes in, what stays out, how to summarize
-4. Choose composition pattern (Factor 10) — how many agents, how they connect
-5. Research architecture patterns for this specific agent type
+2. Design tool schemas following tool design principles (see `references/tool-design.md`):
+   - Outcomes not operations, flat arguments, 5-15 tools max
+   - Check if MCP servers already exist for your tools (200+ available)
+3. Plan context strategy (Factor 3 + D9) — what goes in, what stays out, KV-cache optimization
+4. Design memory architecture (see `references/memory-patterns.md`):
+   - Working memory only? Or persistent cross-session memory?
+5. Design guardrails architecture (see `references/guardrails-patterns.md`):
+   - Input, output, and tool guardrails — designed NOW, not bolted on later
+6. Choose composition pattern (Factor 10) — how many agents, how they connect
+7. Research architecture patterns for this specific agent type
 
 Output: `phase2-architecture.md` — architecture doc with diagrams
 
@@ -390,6 +396,9 @@ This is the paper trail. Every decision documented. Every phase validated.
 | Detailed phase checklists | `references/phase-checklist.md` |
 | How to test prompts properly | `references/prompt-testing-protocol.md` |
 | Implementation templates (5 agent types) | `references/agent-templates.md` |
+| Tool design for agents (6 rules + MCP) | `references/tool-design.md` |
+| Memory architecture patterns | `references/memory-patterns.md` |
+| Guardrails design (3-tier model) | `references/guardrails-patterns.md` |
 
 ## Research Sources
 
